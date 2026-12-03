@@ -73,8 +73,10 @@ src/db/                Dexie schema (db.ts: version 2; new versions below the la
 src/rewards/           pure: xp, levels, chest, streak, quests, achievements, goals; service.ts persists them
 src/audio/             sound.ts (Web Audio synth), haptics.ts, tts.ts (speechSynthesis), speech.ts (recognition, Chrome)
 src/components/        ui.tsx, Md.tsx (markdown-lite + Ru), juice.tsx, exercises.tsx, SessionRunner (hud/onAnswered
-                       hooks for bosses), SessionSummary, Tappable.tsx (analysed tokens + WordSheet), BossArt.tsx
-                       (20 parametric portraits), CardFace.tsx (card + NewCard), ExampleList.tsx, LeechRescue.tsx (pre-review hook screen),
+                       hooks for bosses), SessionSummary (chest drawing), Tappable.tsx (analysed tokens + WordSheet),
+                       BossArt.tsx (66 portraits, one line of data each: kind, scene, clothes, face, props; parts in
+                       bossParts.tsx = scenes/faces/hats/clothes, bossFigures.tsx = props + animals/objects),
+                       TownArt.tsx (per-building drawings for levels 0–5 + TownScene panorama), CardFace.tsx (card + NewCard), ExampleList.tsx, LeechRescue.tsx (pre-review hook screen),
                        WordFamily.tsx, ForgettingCurve.tsx (Stats chart),
                        visuals.tsx (aspect timelines + motion-prefix diagrams; an item's `visual` shows in feedback)
 src/pages/             Home, Practice, Review, Evening (/review/evening), Course (course/unit/lesson), Placement, Grammar, Lab, Word, Drill
@@ -152,7 +154,8 @@ src/features.ts        features that exist; quests/achievements for anything els
   from 1 per level; `loadUnits()` sorts by level then number. Hand-written unit items live in
   `content/exercises/{a1,a2}-uNN.json` and `{b1,b2,c1}-units.json` (ids `ex-b1-u03-02`); B1+ units also reuse
   `ex-asp-*`/`ex-mot-*`. `nextUnit()` skips a level the learner went straight past (completed units above it, none in it).
-  Boss art ids run `boss-01…boss-66`; BossArt has hand-picked looks to 40 and derives the rest from the id.
+  Boss art ids run `boss-01…boss-66`; each has a hand-made look in BossArt's `LOOKS` (a test checks every unit's
+  boss has one; unknown ids get a look derived from the id). A new boss needs a `LOOKS` line.
 - Unit drills are data: `{generator, params, count}` from the registry in `src/engine/drills.ts`, or `items`
   ids of hand-written exercises. `stress` with `params.dictionary` asks about lemmas only (beginner units). `src/engine/units.test.ts` checks every unit yields gradable items.
 - Stories: one sentence per line `Russian | English`; blank line = new paragraph; dialogues `Speaker: text | en`.

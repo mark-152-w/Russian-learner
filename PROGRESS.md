@@ -65,6 +65,31 @@ including wrong cases. In Phase 4 they covered:
 - the keyboard: typing a lesson line with Latin key positions;
 - the new Practice and Reference hubs.
 
+## Artwork pass
+
+The drawings were redone.
+
+- **Bosses** (`BossArt.tsx`, `bossParts.tsx`, `bossFigures.tsx`). All 66 bosses have their own portrait in a round
+  frame with a scene behind them; the frame's colour shows the level (bronze A1–A2, silver B1, gold B2, platinum C1).
+  Before, bosses 41–66 all looked the same and Колобо́к was a crowned woman. People are built from faces, hair, beards,
+  hats and clothes, with cel shading. Animals and objects have their own drawings: cats, bears, a wolf, the frog
+  princess, the firebird, dragons, Конёк-Горбуно́к, Тарака́нище, Колобо́к, the tablecloth, Мойдоды́р, the snow-woman, the
+  forest fire, Хандра́ and the Bronze Horseman. Each boss carries something from their story (Ба́ба-Яга́'s mortar,
+  Коще́й's egg, Воланд's poodle-headed cane, Хотта́быч's lamp, Ка́рлсон's propeller, Левша́'s flea). A defeated boss is
+  grey with crossed-out eyes and stars.
+- **Town** (`TownArt.tsx`). Each building has its own architecture and changes at every level: the house grows from a
+  log hut into a терем with an onion-domed tower; the market from one stall to a covered hall with bunting; the
+  fortress from a wooden palisade to a red-brick kremlin; the station gains a clock tower and then a train. An empty
+  plot shows the building's ghost and a "?" sign. A panorama at the top of the page shows the whole town by a river,
+  filling in as buildings grow.
+- **Chest**: wood and metal straps, gems on epic and legendary chests, a light burst and gold when it opens.
+- **Cards**: an ornamented field (folk border, corner diamonds, rays on epic and legendary cards), rarity gems, and a
+  patterned back for cards not found yet.
+
+Checked in headless Chromium: the town, games hub, a boss page, the collection and course pages, with no console errors.
+A new test renders every boss (fighting and defeated), every building at every level and the town scene, and checks
+that every unit's boss has a hand-made look. 209 Vitest tests pass.
+
 ## Bug-fix pass (after the flashcard changes)
 
 From a code review. Each fix has a test where one is possible.

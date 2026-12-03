@@ -27,6 +27,63 @@ function lootText(l: Loot): string {
   }
 }
 
+const BAND: Record<Tier, string> = { common: '#6a6f78', rare: '#d4dbe3', epic: '#e8c34a', legendary: '#fff0b0' }
+const INK = '#2a1d0f'
+
+/** The chest drawing: wood, metal straps and a lock, with gems on the better tiers; the lid swings open. */
+function ChestArt({ tier, open }: { tier: Tier; open: boolean }) {
+  const c = TIER_COLOR[tier]
+  const band = BAND[tier]
+  const gems = tier === 'epic' || tier === 'legendary'
+  const o = { stroke: INK, strokeWidth: 2.5, strokeLinejoin: 'round' } as const
+  return (
+    <svg viewBox="-12 -36 144 140" className="h-36 w-36" aria-hidden="true">
+      <ellipse cx="60" cy="96" rx="50" ry="5" fill="#000" opacity="0.15" />
+      {open && (
+        <g className="anim-pop" style={{ transformOrigin: '60px 46px' }}>
+          {Array.from({ length: 9 }, (_, i) => {
+            const a = Math.PI * (1.08 + (i / 8) * 0.84)
+            return <path key={i} d={`M60 46L${60 + Math.cos(a - 0.08) * 70} ${46 + Math.sin(a - 0.08) * 70}L${60 + Math.cos(a + 0.08) * 70} ${46 + Math.sin(a + 0.08) * 70}Z`} fill="#f6d77a" opacity="0.45" />
+          })}
+          <circle cx="60" cy="46" r="26" fill="#fff3c0" opacity="0.6" />
+        </g>
+      )}
+      <rect x="12" y="46" width="96" height="44" rx="5" fill={c} {...o} />
+      {tier === 'common' && [56, 66, 76].map((y) => <path key={y} d={`M14 ${y}H106`} stroke="#000" strokeWidth="1" opacity="0.25" />)}
+      <rect x="86" y="46" width="22" height="44" rx="5" fill="#000" opacity="0.12" />
+      {[26, 86].map((x) => (
+        <rect key={x} x={x} y="46" width="9" height="44" fill={band} {...o} strokeWidth={2} />
+      ))}
+      {[[16, 52], [104, 52], [16, 84], [104, 84]].map(([x, y]) => (
+        <circle key={`${x}${y}`} cx={x} cy={y} r="2" fill={band} stroke={INK} strokeWidth="1" />
+      ))}
+      {open && (
+        <g>
+          <path d="M14 48H106V54H14Z" fill="#3a2414" />
+          {[30, 44, 58, 72, 86].map((x, i) => (
+            <ellipse key={x} cx={x} cy={48 - (i % 2) * 2} rx="6" ry="2.6" fill="#f0c35a" stroke={INK} strokeWidth="1" />
+          ))}
+        </g>
+      )}
+      <path d="M53 50H67V62Q60 68 53 62Z" fill={band} {...o} strokeWidth={2} />
+      <circle cx="60" cy="56" r="2" fill={INK} />
+      <path d="M60 57V61" stroke={INK} strokeWidth="1.6" />
+      {gems && <circle cx="60" cy="74" r="4" fill={tier === 'legendary' ? '#b3262a' : '#2f8aa8'} stroke={INK} strokeWidth="1.5" />}
+      <g style={{ transformOrigin: '12px 46px', transform: open ? 'rotate(-32deg) translate(-4px, -10px)' : 'none', transition: 'transform 0.45s cubic-bezier(.3,1.6,.6,1)' }}>
+        <path d="M12 46Q12 18 60 16Q108 18 108 46Z" fill={c} {...o} />
+        <path d="M88 20Q108 26 108 46H90Q92 30 88 20Z" fill="#000" opacity="0.12" />
+        {[26, 86].map((x) => (
+          <path key={x} d={`M${x} 46V23Q${x + 4.5} 20.5 ${x + 9} 21.5V46Z`} fill={band} {...o} strokeWidth={2} />
+        ))}
+        <rect x="10" y="42" width="100" height="6" rx="2" fill={band} {...o} strokeWidth={2} />
+        <path d="M24 30Q40 22 58 21" stroke="#fff" strokeWidth="2.5" opacity="0.35" fill="none" strokeLinecap="round" />
+        {gems && <path d="M60 22l5 6l-5 6l-5 -6z" fill={tier === 'legendary' ? '#2f8aa8' : '#b3262a'} stroke={INK} strokeWidth="1.5" />}
+        {tier === 'legendary' && [[40, 30], [80, 30]].map(([x, y]) => <circle key={x} cx={x} cy={y} r="2.6" fill="#fff" stroke={INK} strokeWidth="1" />)}
+      </g>
+    </svg>
+  )
+}
+
 export function Chest({ tier, loot }: { tier: Tier; loot: Loot[] }) {
   const [open, setOpen] = useState(false)
   const color = TIER_COLOR[tier]
@@ -39,16 +96,7 @@ export function Chest({ tier, loot }: { tier: Tier; loot: Loot[] }) {
   return (
     <div className="flex flex-col items-center gap-3">
       <button type="button" onClick={doOpen} className={open ? '' : 'anim-wobble'} aria-label={open ? 'Chest opened' : 'Open the chest'}>
-        <svg viewBox="0 0 120 100" className="h-32 w-36" aria-hidden="true">
-          <g style={{ transformOrigin: '10px 40px', transform: open ? 'rotate(-28deg) translateY(-6px)' : 'none', transition: 'transform 0.4s' }}>
-            <path d="M10 40 Q60 0 110 40 Z" fill={color} stroke="#2a1d0f" strokeWidth="3" />
-            <rect x="52" y="22" width="16" height="18" fill="#e8c766" stroke="#2a1d0f" strokeWidth="2" />
-          </g>
-          {open && <circle cx="60" cy="45" r="30" fill="#f6d77a" opacity="0.55" className="anim-pop" />}
-          <rect x="10" y="40" width="100" height="52" rx="4" fill={color} stroke="#2a1d0f" strokeWidth="3" />
-          <rect x="10" y="58" width="100" height="6" fill="#2a1d0f" opacity="0.35" />
-          <rect x="52" y="44" width="16" height="16" rx="2" fill="#e8c766" stroke="#2a1d0f" strokeWidth="2" />
-        </svg>
+        <ChestArt tier={tier} open={open} />
       </button>
       <p className="font-bold" style={{ color }}>
         <Ru>{`${TIER_RU[tier]} сунду́к`}</Ru> <span className="text-sm font-normal text-ink-soft">· {tier}</span>
